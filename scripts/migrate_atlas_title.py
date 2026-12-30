@@ -18,8 +18,8 @@ for p in sorted(ROOT.rglob("*")):
     except UnicodeDecodeError: continue
     t=src
     # Keep the already published, valid cover-image asset name unchanged.
-    t=re.sub(r"(?i)(https?://inquilinekea\\.github\\.io/)"+OLD+r"(?=/|[?#\"'<>\\s]|$)",lambda m:m.group(1)+NEW,t)
-    t=re.sub(r"(?i)(https?://github\\.com/inquilinekea/)"+OLD+r"(?=/|[?#\"'<>\\s]|$)",lambda m:m.group(1)+NEW,t)
+    t=re.sub(r"(?i)(https?://inquilinekea\.github\.io/)"+OLD+r"(?=/|[?#\"'<>\s]|$)",lambda m:m.group(1)+NEW,t)
+    t=re.sub(r"(?i)(https?://github\.com/inquilinekea/)"+OLD+r"(?=/|[?#\"'<>\s]|$)",lambda m:m.group(1)+NEW,t)
     t=t.replace("/"+OLD+"/","/"+NEW+"/")
     t=t.replace('var HERE = "'+OLD+'";','var HERE = "'+NEW+'";')
     t=t.replace("Genes Encoding Brain Proteins · Intelligence & Dendritic Complexity",NAME)
@@ -29,6 +29,7 @@ for p in sorted(ROOT.rglob("*")):
     t=t.replace("Human Cortical Neurons &amp; Intelligence",NAME)
     t=t.replace("Human Cortical Neurons & Intelligence",NAME)
     t=t.replace("Genes Encoding Brain Proteins",NAME)
+    t=t.replace("Brain Protein Atlas","Intelligence and Neuronal Complexity Atlas")
     t=t.replace("Human Cortical Neurons<br>&amp; Intelligence","Genetics of Intelligence<br>&amp; Neuronal Complexity")
     if t!=src:
         p.write_text(t,encoding="utf-8")
@@ -41,4 +42,6 @@ sitemap=(ROOT/"sitemap.xml").read_text()
 assert "inquilinekea.github.io/"+OLD not in sitemap
 for p in [ROOT/"index.html",*list((ROOT/"genes").rglob("*.html"))[:8],*list((ROOT/"records").rglob("*.html"))[:8]]:
     assert "inquilinekea.github.io/"+OLD not in p.read_text(),p
+for p in [ROOT/"research-guide.html",ROOT/"genes/grm3.html",ROOT/"records/cpx-1004.html"]:
+    assert "github.com/InquilineKea/"+OLD not in p.read_text(),p
 print(f"Updated {len(changed)} files; all original scientific records retained.")
