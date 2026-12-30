@@ -1,4 +1,4 @@
-# Genes Encoding Brain Proteins · Intelligence & Dendritic Complexity
+# Genetics of Intelligence and Neuronal Complexity
 
 A public educational evidence atlas. It separates population-level gene associations,
 rare coding-variant gene tests, and gene expression linked to human neuronal morphology.
@@ -224,4 +224,4 @@ python3 search-records-test.py
 
 ## Human neuron reconstructions
 
-[Human neuron gallery](https://inquilinekea.github.io/genes-encoding-brain-proteins/human-neurons.html) displays the original, publicly published Heyer et al. (2022) Figure 3b with six traced cells from three subjects (two lower verbal-score subjects, one higher), plus Goriounova et al. (2018) Figures 4 and 5. Images remain linked to their publishers under the stated CC licenses; 2022 Figure 3 is CC BY-NC 4.0 educational display. Original scales, labels, participant denominators, hemispheres, and observational/model limitations are preserved. No additional participant-level identifiers or genetic inference.
+[Human neuron gallery](https://inquilinekea.github.io/intelligence-neuronal-complexity-atlas/human-neurons.html) displays the original, publicly published Heyer et al. (2022) Figure 3b with six traced cells from three subjects (two lower verbal-score subjects, one higher), plus Goriounova et al. (2018) Figures 4 and 5. Images remain linked to their publishers under the stated CC licenses; 2022 Figure 3 is CC BY-NC 4.0 educational display. Original scales, labels, participant denominators, hemispheres, and observational/model limitations are preserved. No additional participant-level identifiers or genetic inference.

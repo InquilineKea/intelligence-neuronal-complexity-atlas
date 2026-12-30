@@ -9,7 +9,7 @@ function init(){
  $('flagships').innerHTML=C.filter(A,{route:'A'}).map(([g,z])=>'<article class="flagship">'+tier(z)+'<h3>'+E(g)+'</h3><small>'+E(z.mechanism.protein)+'</small><p>'+E(z.mechanism.neural)+'</p><small>'+E(directText(z))+'</small><button data-open="'+E(g)+'">Inspect evidence chain ↓</button> <a class="gallery-button" href="gallery.html?gene='+encodeURIComponent(g)+'">3D model ↗</a></article>').join('');
  $('flagships').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>choose(b.dataset.open,true));
  $('tierGuide').innerHTML=Object.entries(C.tiers).map(([k,[l,t]])=>'<div class="guide-row"><span class="tier '+k[0]+'">'+E(l)+'</span><span>'+E(t)+' <b>('+String(D.meta.counts[k]||0)+')</b></span></div>').join('');
- $('sources').innerHTML=Object.entries(D.meta.sources).map(([k,v])=>src(v,k)).join('')+'<a href="https://github.com/InquilineKea/genes-encoding-brain-proteins/blob/main/mechanism_extract.py">Extraction source</a>';
+ $('sources').innerHTML=Object.entries(D.meta.sources).map(([k,v])=>src(v,k)).join('')+'<a href="https://github.com/InquilineKea/intelligence-neuronal-complexity-atlas/blob/main/mechanism_extract.py">Extraction source</a>';
  $('selectGene').onclick=()=>choose($('searchGene').value);$('searchGene').onkeydown=e=>{if(e.key==='Enter')choose(e.target.value)};
  for(let id of ['route','onlyDirect','mechanismRank'])$(id).onchange=()=>{page=0;drawMatrix()};$('filter').oninput=()=>{page=0;drawMatrix()};
  $('prev').onclick=()=>{page=Math.max(0,page-1);drawMatrix()};$('next').onclick=()=>{page++;drawMatrix()};
